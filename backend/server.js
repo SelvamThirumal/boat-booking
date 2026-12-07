@@ -38,6 +38,7 @@ app.use(
 const configuredOrigins = [
   ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
   ...(process.env.ALLOWED_ORIGINS || '').split(','),
+  'https://boat-booking-frontend.vercel.app',
 ];
 const allowedOrigins = configuredOrigins
   .map((o) => o.trim())
