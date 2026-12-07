@@ -7,16 +7,10 @@ import {
   Clock,
   Download,
   MapPin,
-  MessageCircle,
   Printer,
   Users,
 } from 'lucide-react';
-import api, {
-  API_BASE_URL,
-  buildAdminWhatsAppUrl,
-  buildBookingAdminWhatsAppMessage,
-  formatCurrency,
-} from '../services/api';
+import api, { API_BASE_URL, formatCurrency } from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 
 export default function BookingConfirmationPage() {
@@ -47,30 +41,7 @@ export default function BookingConfirmationPage() {
 
   const { booking, payments } = data;
   const invoiceUrl = `${API_BASE_URL}/bookings/${booking.booking_code}/invoice`;
-  const whatsappUrl =
-    location.state?.adminWhatsappUrl ||
-    buildAdminWhatsAppUrl(
-      buildBookingAdminWhatsAppMessage({
-        bookingCode: booking.booking_code,
-        bookingStatus: booking.booking_status,
-        paymentOption: booking.payment_status === 'partial' ? 'advance' : 'full',
-        paymentStatus: booking.payment_status,
-        customerName: booking.customer_name,
-        customerPhone: booking.customer_phone,
-        customerEmail: booking.customer_email,
-        destinationName: booking.destination_name,
-        packageName: booking.package_name,
-        boatName: booking.boat_name,
-        boatCategory: booking.boat_category,
-        bookingDate: booking.booking_date,
-        slotLabel: booking.slot_label,
-        passengerCount: booking.passenger_count,
-        totalAmount: booking.total_amount,
-        paidAmount: booking.paid_amount,
-        dueAmount: booking.due_amount,
-        specialRequests: booking.special_requests,
-      })
-    );
+  const adminWhatsAppStatus = location.state?.adminWhatsAppStatus;
 
   return (
     <div className="pt-28 pb-20">
@@ -90,6 +61,24 @@ export default function BookingConfirmationPage() {
           </div>
 
           <div className="p-8 space-y-6">
+            <div
+              className={`rounded-xl border px-4 py-3 text-sm ${
+                adminWhatsAppStatus === 'sent'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  : adminWhatsAppStatus === 'failed'
+                  ? 'border-amber-200 bg-amber-50 text-amber-800'
+                  : 'border-teal-200 bg-teal-50 text-teal-800'
+              }`}
+            >
+              Your reservation is saved in the admin dashboard.
+              {adminWhatsAppStatus === 'sent'
+                ? ' The booking team was also notified on WhatsApp.'
+                : adminWhatsAppStatus === 'not_configured'
+                ? ' Automatic WhatsApp notifications need server configuration.'
+                : adminWhatsAppStatus === 'failed'
+                ? ' The automatic WhatsApp notification could not be sent.'
+                : ''}
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="frosted-panel p-4">
                 <p className="text-xs font-bold uppercase text-teal-700">Destination & Package</p>
@@ -130,7 +119,12 @@ export default function BookingConfirmationPage() {
             {payments?.[0]?.razorpay_payment_id && (
               <div className="rounded-xl border border-slate-200 bg-sand-50 px-4 py-3 text-xs text-slate-700 flex flex-wrap justify-between gap-2">
                 <span>Razorpay Payment ID: <strong className="font-mono text-slate-950">{payments[0].razorpay_payment_id}</strong></span>
-                <span>Email Sent To: <strong className="text-slate-950">{booking.customer_email}</strong></span>
+                <span>
+                  {booking.customer_email ? 'Contact email:' : 'Email:'}{' '}
+                  <strong className="text-slate-950">
+                    {booking.customer_email || 'Not provided; use this page for your confirmation'}
+                  </strong>
+                </span>
               </div>
             )}
 
@@ -143,15 +137,6 @@ export default function BookingConfirmationPage() {
               >
                 <Download className="h-4 w-4" />
                 Download PDF Invoice
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-500 transition"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Send Booking to Admin WhatsApp
               </a>
               <button
                 type="button"

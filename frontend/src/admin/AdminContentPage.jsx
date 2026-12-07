@@ -338,7 +338,7 @@ export function AdminMessagesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-bold text-navy-900">Contact Messages</h1>
-        <p className="text-sm text-slate-500">Customer inquiries submitted from the website contact forms.</p>
+        <p className="text-sm text-slate-500">Website contact inquiries and phone leads captured by the booking chatbot.</p>
       </div>
       {loading ? (
         <LoadingSpinner />
@@ -349,7 +349,9 @@ export function AdminMessagesPage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-bold text-navy-900">{m.full_name}</span>
-                  <span className="ml-2 text-xs text-slate-500">{m.email} • {m.phone}</span>
+                  <span className="ml-2 text-xs text-slate-500">
+                    {m.email || 'No email'}{m.phone ? ` • ${m.phone}` : ''}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <select

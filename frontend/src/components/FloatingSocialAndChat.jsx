@@ -10,7 +10,6 @@ import {
   MessageCircle,
   Phone,
   Send,
-  Ship,
   Users,
   X,
 } from 'lucide-react';
@@ -48,6 +47,7 @@ export default function FloatingSocialAndChat() {
   const [phoneInput, setPhoneInput] = useState('');
   const [capturedPhone, setCapturedPhone] = useState('');
   const [phoneError, setPhoneError] = useState('');
+  const [savingLead, setSavingLead] = useState(false);
 
   const [activeTab, setActiveTab] = useState('boats'); // 'boats' | 'slots' | 'chat'
   const [boats, setBoats] = useState([]);
@@ -125,33 +125,32 @@ export default function FloatingSocialAndChat() {
     };
   }, [isUnlocked, selectedPkgId, slotDate]);
 
-  const handlePhoneUnlock = (e) => {
+  const handlePhoneUnlock = async (e) => {
     e.preventDefault();
     const digits = phoneInput.replace(/\D/g, '');
     if (digits.length < 10 || digits.length > 15) {
-      setPhoneError('Please enter a valid 10-digit mobile / WhatsApp number.');
+      setPhoneError('Please enter a valid phone number with 10 to 15 digits.');
       return;
     }
 
     const formatted = phoneInput.trim();
     setPhoneError('');
-    setCapturedPhone(formatted);
-
-    setMessages([
-      {
-        id: 'welcome',
-        sender: 'bot',
-        text: `Thanks! Your number (${formatted}) has been sent to our Jetty Admin on WhatsApp. You can now explore live boat details, check available slots, or message us below.`,
-      },
-    ]);
-
-    const leadMsg = [
-      '*New AzureLagoon Chatbot Lead*',
-      `Customer Phone: ${formatted}`,
-      'Action: Unlocked Boat Fleet & Live Available Slots Assistant',
-    ].join('\n');
-
-    window.open(buildAdminWhatsAppUrl(leadMsg), '_blank', 'noopener,noreferrer');
+    setSavingLead(true);
+    try {
+      await api.post('/contact/chatbot-leads', { phone: formatted });
+      setCapturedPhone(formatted);
+      setMessages([
+        {
+          id: 'welcome',
+          sender: 'bot',
+          text: 'Thanks! Your phone number is saved for our booking team in the admin dashboard. No WhatsApp app was opened. You can now explore live boats and available slots.',
+        },
+      ]);
+    } catch (err) {
+      setPhoneError(err.response?.data?.message || 'We could not save your phone number. Please try again.');
+    } finally {
+      setSavingLead(false);
+    }
   };
 
   const handleChatSend = (e) => {
@@ -161,7 +160,7 @@ export default function FloatingSocialAndChat() {
 
     const lower = trimmed.toLowerCase();
     const availableSlotCount = slots.filter((s) => s.is_available).length;
-    let reply = `We have ${boats.length} active vessels and ${availableSlotCount} open departure slots on ${slotDate}. Switch tabs above to inspect boats/slots or click "Send to Admin WhatsApp" below.`;
+    let reply = `We have ${boats.length} active vessels and ${availableSlotCount} open departure slots on ${slotDate}. Switch tabs above to inspect boats and slots, or use the booking page to reserve.`;
 
     if (lower.includes('price') || lower.includes('cost') || lower.includes('rate')) {
       const sample = boats
@@ -189,10 +188,6 @@ export default function FloatingSocialAndChat() {
     ]);
     setChatInput('');
   };
-
-  const resendPhoneWaUrl = buildAdminWhatsAppUrl(
-    `*New AzureLagoon Chatbot Lead*\nCustomer Phone: ${capturedPhone}\nInquiry: Requesting boat & slot details`
-  );
 
   return (
     <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 font-sans sm:bottom-6 sm:right-6">
@@ -234,13 +229,13 @@ export default function FloatingSocialAndChat() {
                   <Lock className="h-3.5 w-3.5" /> Quick Step to Unlock
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
-                  Enter your mobile or WhatsApp number first to unlock our live boat fleet details, today&apos;s available departure slots, and instant Admin WhatsApp support.
+                  Share your phone number to save an inquiry for our booking team and unlock live boat and slot details. WhatsApp will not be opened.
                 </p>
               </div>
 
               <div>
                 <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-800">
-                  Your Mobile / WhatsApp Number *
+                  Your Mobile Number *
                 </label>
                 <div className="relative">
                   <Phone className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-teal-700" />
@@ -256,9 +251,9 @@ export default function FloatingSocialAndChat() {
                 {phoneError && <p className="mt-1.5 text-xs font-medium text-rose-600">{phoneError}</p>}
               </div>
 
-              <button type="submit" className="btn-primary w-full justify-center !py-3">
-                <MessageCircle className="h-4 w-4" />
-                Unlock Fleet &amp; Notify Admin
+              <button type="submit" disabled={savingLead} className="btn-primary w-full justify-center !py-3 disabled:opacity-60">
+                <CheckCircle2 className="h-4 w-4" />
+                {savingLead ? 'Saving inquiry...' : 'Save Inquiry & Unlock Fleet'}
               </button>
             </form>
           ) : (
@@ -290,16 +285,9 @@ export default function FloatingSocialAndChat() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600">
                       <span className="inline-flex items-center gap-1 text-emerald-700">
-                        <CheckCircle2 className="h-3.5 w-3.5" /> Phone forwarded to Admin
+                        <CheckCircle2 className="h-3.5 w-3.5" /> Saved for booking team
                       </span>
-                      <a
-                        href={resendPhoneWaUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-teal-700 hover:underline"
-                      >
-                        WhatsApp Admin
-                      </a>
+                      <span className="text-slate-500">No app opened</span>
                     </div>
 
                     {loadingFleet ? (
@@ -444,7 +432,7 @@ export default function FloatingSocialAndChat() {
                 )}
               </div>
 
-              {/* Chat Footer Input & Quick WhatsApp */}
+              {/* Chat footer input and booking link */}
               {activeTab === 'chat' ? (
                 <form
                   onSubmit={handleChatSend}
@@ -473,14 +461,7 @@ export default function FloatingSocialAndChat() {
                   >
                     <Anchor className="h-3.5 w-3.5" /> Full Booking Page
                   </Link>
-                  <a
-                    href={resendPhoneWaUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-500"
-                  >
-                    <Ship className="h-3.5 w-3.5" /> Message Admin
-                  </a>
+                  <span className="text-[11px] text-slate-500">Your inquiry is in the admin dashboard.</span>
                 </div>
               )}
             </>

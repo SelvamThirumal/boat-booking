@@ -16,12 +16,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import api, {
-  buildAdminWhatsAppUrl,
-  buildBookingAdminWhatsAppMessage,
-  formatCurrency,
-  resolveAssetUrl,
-} from '../services/api';
+import api, { formatCurrency, resolveAssetUrl } from '../services/api';
 import { getPackageRideMedia } from '../config/themeAssets';
 import SectionHeading from '../components/SectionHeading';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -55,6 +50,7 @@ export default function BookingPage() {
   const [slots, setSlots] = useState([]);
   const [boats, setBoats] = useState([]);
   const [errorMsg, setErrorMsg] = useState('');
+  const [bookingNotificationStatus, setBookingNotificationStatus] = useState(null);
 
   const [form, setForm] = useState({
     destination_id: searchParams.get('destination_id') || '',
@@ -221,36 +217,10 @@ export default function BookingPage() {
     form.passenger_count >= (selectedPackage?.min_passengers || 1) &&
     form.passenger_count <= Math.min(selectedPackage?.max_passengers || 28, selectedBoat?.capacity || 28);
 
-  const triggerAdminWhatsAppNotification = (bookingRecord) => {
-    const isAdvance = form.payment_option === 'advance';
-    const message = buildBookingAdminWhatsAppMessage({
-      bookingCode: bookingRecord.booking_code,
-      bookingStatus: 'confirmed',
-      paymentOption: form.payment_option,
-      paymentStatus: isAdvance ? 'partial' : 'paid',
-      customerName: form.customer_name,
-      customerPhone: form.customer_phone,
-      customerEmail: form.customer_email,
-      destinationName: selectedDestination?.name,
-      packageName: selectedPackage?.name,
-      boatName: selectedBoat?.name,
-      boatCategory: selectedBoat?.category,
-      bookingDate: form.booking_date,
-      slotLabel: selectedSlot?.slot_label,
-      passengerCount: form.passenger_count,
-      totalAmount: fareBreakdown.total,
-      paidAmount: fareBreakdown.payableNow,
-      dueAmount: fareBreakdown.balanceLater,
-      specialRequests: form.special_requests,
-    });
-    const url = buildAdminWhatsAppUrl(message);
-    window.open(url, '_blank', 'noopener,noreferrer');
-    return url;
-  };
-
   const handleStep3Checkout = async (e) => {
     e.preventDefault();
     setErrorMsg('');
+    setBookingNotificationStatus(null);
     setProcessingPayment(true);
 
     try {
@@ -270,6 +240,8 @@ export default function BookingPage() {
       });
 
       const booking = bookingRes.booking;
+      const adminWhatsAppStatus = bookingRes.notification?.admin_whatsapp || 'unknown';
+      setBookingNotificationStatus(adminWhatsAppStatus);
 
       const { data: orderRes } = await api.post('/payments/create-order', {
         booking_id: booking.id,
@@ -293,7 +265,7 @@ export default function BookingPage() {
           order_id: order.orderId,
           prefill: {
             name: form.customer_name,
-            email: form.customer_email,
+            email: form.customer_email || undefined,
             contact: form.customer_phone,
           },
           theme: { color: '#0D9488' },
@@ -306,9 +278,8 @@ export default function BookingPage() {
                 razorpay_signature: response.razorpay_signature,
                 payment_method: form.payment_method,
               });
-              const adminWhatsappUrl = triggerAdminWhatsAppNotification(booking);
               navigate(`/booking/confirmation/${booking.booking_code}`, {
-                state: { adminWhatsappUrl },
+                state: { adminWhatsAppStatus },
               });
             } catch (verifyErr) {
               setErrorMsg(
@@ -324,7 +295,7 @@ export default function BookingPage() {
         rzp.open();
       } else {
         // Test-mode interactive Razorpay simulator with real backend HMAC signature verification
-        setSandboxModal({ booking, order });
+        setSandboxModal({ booking, order, adminWhatsAppStatus });
       }
     } catch (err) {
       setErrorMsg(err.response?.data?.message || err.message || 'Unable to process booking');
@@ -336,7 +307,7 @@ export default function BookingPage() {
     if (!sandboxModal) return;
     setProcessingPayment(true);
     try {
-      const { booking, order } = sandboxModal;
+      const { booking, order, adminWhatsAppStatus } = sandboxModal;
       const { data: sigData } = await api.post('/payments/test-signature', {
         razorpay_order_id: order.orderId,
       });
@@ -349,10 +320,9 @@ export default function BookingPage() {
         payment_method: form.payment_method,
       });
 
-      const adminWhatsappUrl = triggerAdminWhatsAppNotification(booking);
       setSandboxModal(null);
       navigate(`/booking/confirmation/${booking.booking_code}`, {
-        state: { adminWhatsappUrl },
+        state: { adminWhatsAppStatus },
       });
     } catch (err) {
       setErrorMsg(err.response?.data?.message || 'Payment verification failed');
@@ -408,6 +378,21 @@ export default function BookingPage() {
           <div className="mx-auto mt-6 flex max-w-4xl items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3.5 text-sm font-medium text-rose-700 shadow-lg">
             <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
             <span>{errorMsg}</span>
+          </div>
+        )}
+        {bookingNotificationStatus && (
+          <div
+            className={`mx-auto mt-4 max-w-4xl rounded-2xl border px-5 py-3.5 text-sm ${
+              bookingNotificationStatus === 'sent'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                : 'border-amber-200 bg-amber-50 text-amber-800'
+            }`}
+          >
+            {bookingNotificationStatus === 'sent'
+              ? 'Your booking is saved in the admin dashboard and the admin was notified on WhatsApp.'
+              : bookingNotificationStatus === 'not_configured'
+              ? 'Your booking is saved in the admin dashboard. Automatic WhatsApp notifications still need server configuration.'
+              : 'Your booking is saved in the admin dashboard, but the WhatsApp notification could not be sent.'}
           </div>
         )}
 
@@ -761,16 +746,18 @@ export default function BookingPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold uppercase text-teal-800">Email Address *</label>
+                  <label className="mb-1 block text-xs font-bold uppercase text-teal-800">Email Address (Optional)</label>
                   <input
-                    required
                     type="email"
                     value={form.customer_email}
                     onChange={(e) => setForm({ ...form, customer_email: e.target.value })}
-                    placeholder="Booking confirmation & invoice will be sent here"
+                    placeholder="For an optional email confirmation"
                     className="input-field"
                   />
                 </div>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Your name, phone number, and booking details will be shared with our booking team to manage this reservation.
+                </p>
 
                 <div>
                   <label className="mb-1 block text-xs font-bold uppercase text-teal-800">Special Requests (Optional)</label>
