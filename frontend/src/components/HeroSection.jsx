@@ -9,7 +9,6 @@ import {
   useTransform,
 } from 'framer-motion';
 import { ArrowRight, Compass, Waves } from 'lucide-react';
-import { resolveAssetUrl } from '../services/api';
 import WaterRippleCanvas from './WaterRippleCanvas';
 import HeroBoat3D from './HeroBoat3D';
 import HeroWaveBoatDivider from './HeroWaveBoatDivider';
@@ -93,7 +92,7 @@ export default function HeroSection({
           >
             <WaterRippleCanvas
               ref={waterCanvasRef}
-              src={resolveAssetUrl('/uploads/seed/hero-backwater-aerial.jpg')}
+              src="/images/coastal-lagoon-bg.jpg"
               alt="AzureLagoon Backwaters Aerial View"
               reducedMotion={Boolean(prefersReducedMotion)}
             />
