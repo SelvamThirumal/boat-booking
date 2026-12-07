@@ -7,6 +7,7 @@ const {
   getTodayIST,
 } = require('../utils/validators');
 const { generateBookingInvoicePdf } = require('../services/pdfService');
+const { sendAdminBookingWhatsAppNotification } = require('../services/whatsappService');
 
 function round2(n) {
   return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
@@ -83,7 +84,6 @@ async function createBooking(req, res, next) {
       !booking_date ||
       !passenger_count ||
       !customer_name ||
-      !customer_email ||
       !customer_phone
     ) {
       return res.status(400).json({
@@ -92,14 +92,15 @@ async function createBooking(req, res, next) {
       });
     }
 
+    const normalizedEmail = customer_email ? String(customer_email).trim().toLowerCase() : null;
     if (!isValidFutureOrTodayDate(booking_date)) {
       return res.status(400).json({
         success: false,
         message: 'Past dates cannot be booked',
       });
     }
-    if (!isValidEmail(customer_email)) {
-      return res.status(400).json({ success: false, message: 'Valid customer email is required' });
+    if (normalizedEmail && !isValidEmail(normalizedEmail)) {
+      return res.status(400).json({ success: false, message: 'Please provide a valid email address' });
     }
     if (!isValidPhone(customer_phone)) {
       return res.status(400).json({ success: false, message: 'Valid mobile number is required' });
@@ -258,7 +259,7 @@ async function createBooking(req, res, next) {
         booking_date,
         guests,
         customer_name.trim(),
-        customer_email.trim().toLowerCase(),
+        normalizedEmail,
         customer_phone.trim(),
         special_requests ? special_requests.trim() : null,
         coupon ? coupon.id : null,
@@ -316,12 +317,29 @@ async function createBooking(req, res, next) {
       [bookingId]
     );
 
+    let adminWhatsAppStatus = 'not_configured';
+    try {
+      const notification = await sendAdminBookingWhatsAppNotification(fullRows[0]);
+      adminWhatsAppStatus = notification.status;
+      if (notification.status === 'not_configured') {
+        console.warn(
+          `[WhatsApp] Booking ${bookingCode} was saved, but admin notifications are not configured. Missing: ${notification.missing.join(', ')}`
+        );
+      }
+    } catch (notificationError) {
+      adminWhatsAppStatus = 'failed';
+      console.error(
+        `[WhatsApp] Failed to notify admin for booking ${bookingCode}: ${notificationError.message}`
+      );
+    }
+
     res.status(201).json({
       success: true,
       message: 'Booking reserved pending payment confirmation',
       booking: fullRows[0],
       payable_now: payableNow,
       due_after_payment: dueLater,
+      notification: { admin_whatsapp: adminWhatsAppStatus },
     });
   } catch (err) {
     await conn.rollback();

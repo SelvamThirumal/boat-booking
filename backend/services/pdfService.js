@@ -47,7 +47,7 @@ function generateBookingInvoicePdf(booking, passengers = [], res) {
   doc.fontSize(10).font('Helvetica').fillColor('#334155');
   const leftDetails = [
     ['Customer Name:', booking.customer_name],
-    ['Email Address:', booking.customer_email],
+    ['Email Address:', booking.customer_email || 'Not provided'],
     ['Phone Number:', booking.customer_phone],
     ['Issued On:', new Date(booking.created_at).toLocaleString('en-IN')],
   ];

@@ -1,5 +1,5 @@
 const { pool } = require('../config/db');
-const { isValidEmail } = require('../utils/validators');
+const { isValidEmail, isValidPhone } = require('../utils/validators');
 
 async function submitContactMessage(req, res, next) {
   try {
@@ -24,6 +24,37 @@ async function submitContactMessage(req, res, next) {
       success: true,
       message: 'Thank you for reaching out! Our concierge team will respond shortly.',
       contact: rows[0],
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function submitChatbotLead(req, res, next) {
+  try {
+    const phone = typeof req.body.phone === 'string' ? req.body.phone.trim() : '';
+    if (!isValidPhone(phone)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide a valid international phone number',
+      });
+    }
+
+    const [result] = await pool.query(
+      `INSERT INTO contact_messages (full_name, email, phone, subject, message)
+       VALUES (?, NULL, ?, ?, ?)`,
+      [
+        'Chatbot visitor',
+        phone,
+        'Chatbot booking inquiry',
+        'Guest shared their phone number through the booking chatbot and requested boat and slot information.',
+      ]
+    );
+
+    res.status(201).json({
+      success: true,
+      message: 'Your phone number was saved for the booking team. WhatsApp was not opened.',
+      lead_id: result.insertId,
     });
   } catch (err) {
     next(err);
@@ -72,6 +103,7 @@ async function deleteContactMessage(req, res, next) {
 
 module.exports = {
   submitContactMessage,
+  submitChatbotLead,
   listContactMessages,
   updateContactMessage,
   deleteContactMessage,

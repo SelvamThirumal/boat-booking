@@ -24,4 +24,12 @@ const bookingLimiter = rateLimit({
   message: { success: false, message: 'Too many booking requests, please wait a moment.' },
 });
 
-module.exports = { apiLimiter, authLimiter, bookingLimiter };
+const chatLeadLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many chatbot inquiries, please try again later.' },
+});
+
+module.exports = { apiLimiter, authLimiter, bookingLimiter, chatLeadLimiter };

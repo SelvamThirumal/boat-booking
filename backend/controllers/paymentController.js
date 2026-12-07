@@ -216,7 +216,9 @@ async function verifyPayment(req, res, next) {
     );
 
     const confirmedBooking = confirmedRows[0];
-    sendBookingConfirmationEmail(confirmedBooking).catch(() => {});
+    sendBookingConfirmationEmail(confirmedBooking).catch((err) => {
+      console.error(`[Email Service Error] Failed to send confirmation for ${booking.booking_code}:`, err.message);
+    });
 
     res.json({
       success: true,

@@ -19,6 +19,10 @@ function getTransporter() {
 }
 
 async function sendBookingConfirmationEmail(booking) {
+  if (!booking.customer_email) {
+    return { sent: false, skipped: 'customer_email_not_provided' };
+  }
+
   const subject = `Booking Confirmed: ${booking.booking_code} | AzureLagoon Boating`;
   const html = `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 640px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
