@@ -31,8 +31,8 @@ export default function AdminLoginPage() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-500 text-white shadow-lg">
             <ShieldCheck className="h-7 w-7" />
           </div>
-          <h1 className="mt-4 font-display text-3xl font-bold">AzureLagoon Admin</h1>
-          <p className="mt-1 text-xs text-slate-400">Harbour Operations & Fleet Control Center</p>
+          <h1 className="mt-4 font-display text-3xl font-bold">Jack Sparrow</h1>
+          <p className="mt-1 text-xs text-slate-400">Boating Adventure • Admin Control Center</p>
         </div>
 
         {error && (
@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="admin@azurelagoon.in"
-                className="w-full rounded-xl border border-white/15 bg-navy-950 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-teal-400 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-navy-950 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#50B0E0] focus:outline-none"
               />
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-white/15 bg-navy-950 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-teal-400 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-navy-950 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#50B0E0] focus:outline-none"
               />
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-teal-300">
+          <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-[#50B0E0]">
             <Anchor className="h-3.5 w-3.5" /> Return to Public Website
           </Link>
         </div>

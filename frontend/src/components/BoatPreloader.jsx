@@ -69,9 +69,9 @@ export default function BoatPreloader() {
           initial={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -18 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#061A23] px-6 text-white font-sans"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#0C3659] px-6 text-white font-sans"
           aria-live="polite"
-          aria-label="Loading AzureLagoon Backwater Voyages"
+          aria-label="Loading Jack Sparrow Boating Adventure"
         >
           {/* Ambient Lagoon Glow */}
           <div
@@ -79,7 +79,7 @@ export default function BoatPreloader() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(circle at 50% 45%, rgba(20, 184, 166, 0.24) 0%, rgba(10, 37, 48, 0.5) 45%, rgba(5, 18, 25, 0.96) 80%)',
+                'radial-gradient(circle at 50% 45%, rgba(80, 176, 224, 0.24) 0%, rgba(20, 82, 133, 0.52) 45%, rgba(12, 54, 89, 0.96) 80%)',
             }}
           />
 
@@ -92,19 +92,19 @@ export default function BoatPreloader() {
                   <motion.div
                     animate={{ scale: [0.85, 1.38], opacity: [0.55, 0] }}
                     transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
-                    className="absolute h-36 w-36 rounded-full border border-teal-400/50"
+                    className="absolute h-36 w-36 rounded-full border border-[#50B0E0]/50"
                   />
                   <motion.div
                     animate={{ scale: [0.85, 1.38], opacity: [0.45, 0] }}
                     transition={{ duration: 2.4, delay: 1.2, repeat: Infinity, ease: 'easeOut' }}
-                    className="absolute h-36 w-36 rounded-full border border-teal-300/40"
+                    className="absolute h-36 w-36 rounded-full border border-[#7CC8F0]/40"
                   />
                 </>
               )}
 
               {/* Subtle water track ring */}
-              <div className="absolute h-32 w-32 rounded-full border border-teal-300/25 bg-teal-500/5 shadow-[0_0_40px_rgba(20,184,166,0.2)]" />
-              <div className="absolute h-20 w-20 rounded-full border border-dashed border-teal-300/20" />
+              <div className="absolute h-32 w-32 rounded-full border border-[#50B0E0]/25 bg-[#2080C0]/10 shadow-[0_0_40px_rgba(80,176,224,0.22)]" />
+              <div className="absolute h-20 w-20 rounded-full border border-dashed border-[#50B0E0]/25" />
 
               {/* Rotating wake arc + circling top-down boat */}
               <motion.div
@@ -120,9 +120,9 @@ export default function BoatPreloader() {
                 >
                   <defs>
                     <linearGradient id="wakeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0" />
-                      <stop offset="70%" stopColor="#2DD4BF" stopOpacity="0.5" />
-                      <stop offset="100%" stopColor="#CCFBF1" stopOpacity="0.95" />
+                      <stop offset="0%" stopColor="#50B0E0" stopOpacity="0" />
+                      <stop offset="70%" stopColor="#50B0E0" stopOpacity="0.55" />
+                      <stop offset="100%" stopColor="#BAE6FD" stopOpacity="0.95" />
                     </linearGradient>
                   </defs>
                   <path
@@ -141,13 +141,13 @@ export default function BoatPreloader() {
                     viewBox="0 0 34 20"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="drop-shadow-[0_3px_8px_rgba(20,184,166,0.65)]"
+                    className="drop-shadow-[0_3px_8px_rgba(80,176,224,0.65)]"
                   >
                     {/* Boat hull */}
                     <path
                       d="M3 5.5 C12 2.5, 22 2.5, 32 10 C22 17.5, 12 17.5, 3 14.5 C1.5 12.5, 1.5 7.5, 3 5.5 Z"
                       fill="#F8FAFC"
-                      stroke="#2DD4BF"
+                      stroke="#50B0E0"
                       strokeWidth="1.5"
                     />
                     {/* Teak cabin / canopy */}
@@ -157,28 +157,31 @@ export default function BoatPreloader() {
                       width="13"
                       height="7.6"
                       rx="3"
-                      fill="#0D9488"
+                      fill="#E03020"
                     />
                     {/* Fore deck accent */}
                     <path
                       d="M23 7.5 L28 10 L23 12.5 Z"
-                      fill="#0F172A"
+                      fill="#145285"
                     />
                   </svg>
                 </div>
               </motion.div>
 
               {/* Center Compass / Lagoon Emblem */}
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-teal-300/35 bg-[#0A2530]/90 shadow-lg">
-                <span className="text-xs font-bold tracking-widest text-teal-300">AL</span>
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#50B0E0]/40 bg-[#145285]/90 shadow-lg">
+                <span className="text-xs font-bold tracking-widest text-[#50B0E0]">JS</span>
               </div>
             </div>
 
             {/* Brand & Subtle Loading Text */}
             <h2 className="mt-5 text-2xl font-bold tracking-wide text-white">
-              Azure<span className="text-teal-400">Lagoon</span>
+              Jack <span className="text-[#50B0E0]">Sparrow</span>
             </h2>
-            <p className="mt-1.5 text-sm font-medium text-teal-100/85">
+            <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-[#50B0E0]">
+              Boating Adventure
+            </p>
+            <p className="mt-1.5 text-sm font-medium text-sky-100/85">
               Preparing your backwater voyage...
             </p>
 
@@ -191,7 +194,7 @@ export default function BoatPreloader() {
                     : { x: ['-100%', '100%'] }
                 }
                 transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-                className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-teal-400 to-transparent"
+                className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#E03020] to-transparent"
               />
             </div>
           </div>

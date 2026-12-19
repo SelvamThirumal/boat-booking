@@ -18,7 +18,7 @@ import {
   TicketPercent,
   Users,
 } from 'lucide-react';
-import api, { formatCurrency, resolveAssetUrl } from '../services/api';
+import api, { GOOGLE_MAPS_EMBED_URL, GOOGLE_MAPS_URL, INSTAGRAM_URL, formatCurrency, resolveAssetUrl } from '../services/api';
 import HeroSection from '../components/HeroSection';
 import SectionHeading from '../components/SectionHeading';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -168,7 +168,7 @@ export default function HomePage() {
       />
 
       {loading ? (
-        <div className="bg-[#09171a]/15 py-10">
+        <div className="bg-[#0C3659]/15 py-10">
           <LoadingSpinner label="Loading live destinations, packages & fleet..." />
         </div>
       ) : (
@@ -226,9 +226,9 @@ export default function HomePage() {
                           alt={dest.name}
                           className="h-full w-full scale-[1.01] object-cover transition duration-700 group-hover:scale-[1.07]"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#051822]/90 via-transparent to-transparent" />
-                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center gap-1.5 text-xs font-medium text-teal-200 drop-shadow">
-                          <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-300" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0C3659]/90 via-transparent to-transparent" />
+                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center gap-1.5 text-xs font-medium text-sky-200 drop-shadow">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#50B0E0]" />
                           <span className="line-clamp-1">{dest.location_details}</span>
                         </div>
                       </div>
@@ -494,7 +494,7 @@ export default function HomePage() {
                 <div>
                   <SectionHeading
                     align="left"
-                    eyebrow="The AzureLagoon Standard"
+                    eyebrow="The Jack Sparrow Standard"
                     title="Why Choose Our Boating Service"
                     subtitle="Hospitality-grade vessels paired with rigorous coastal safety and local ecological stewardship."
                   />
@@ -631,7 +631,7 @@ export default function HomePage() {
                 <SectionHeading
                   eyebrow="Guest Stories"
                   title="Loved by Coastal Travellers"
-                  subtitle="Verified reviews from families, solo explorers, and groups who sailed with AzureLagoon."
+                  subtitle="Verified reviews from families, solo explorers, and groups who sailed with Jack Sparrow Boating Adventure."
                 />
               </AlternatingReveal>
               <AlternatingReveal mode={oddMode} delay={0.1} className="mt-12">
@@ -723,8 +723,15 @@ export default function HomePage() {
                       <Instagram className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-display text-2xl font-bold text-slate-950">@azurelagoon.boating</h3>
-                      <p className="text-xs text-slate-700">Tag your backwater adventures with #SailAzureLagoon</p>
+                      <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-display text-xl font-bold text-slate-950 hover:text-teal-700 transition sm:text-2xl"
+                      >
+                        @jack_sparrow_adventure_boating
+                      </a>
+                      <p className="text-xs text-slate-700">Follow & tag your adventures with @JACK_SPARROW_ADVENTURE_BOATING</p>
                     </div>
                   </div>
                   <Link to="/gallery" className="text-sm font-semibold text-teal-700 hover:underline">
@@ -877,20 +884,42 @@ export default function HomePage() {
                     subtitle="Reach out to our Chunnambar Jetty concierge for corporate offsites, sunrise photography charters, or custom requests."
                   />
                   <div className="mt-8 space-y-4">
-                    <div className="frosted-panel flex items-start gap-4 p-4">
+                    <a
+                      href={GOOGLE_MAPS_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="frosted-panel flex items-start gap-4 p-4 transition hover:border-teal-500/60"
+                    >
                       <MapPin className="h-6 w-6 text-teal-700 shrink-0 mt-0.5" />
                       <div>
-                        <h4 className="font-bold text-slate-950">AzureLagoon Main Boarding Jetty</h4>
+                        <h4 className="font-bold text-slate-950">Jack Sparrow Main Boarding Jetty</h4>
                         <p className="text-sm text-slate-700">
                           Chunnambar Backwater Creek, Cuddalore Main Rd, Ariyankuppam, Puducherry 605007
                         </p>
+                        <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-teal-700">
+                          Open in Google Maps <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
                       </div>
-                    </div>
+                    </a>
                     <div className="frosted-panel flex items-start gap-4 p-4">
                       <Phone className="h-6 w-6 text-teal-700 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-bold text-slate-950">Direct Booking Desk</h4>
-                        <p className="text-sm text-slate-700">+91 98765 43210 • hello@azurelagoon.in</p>
+                        <p className="text-sm text-slate-700">
+                          Call: +91 91762 78176 • WhatsApp: +91 94422 58176 / +91 96263 87980
+                        </p>
+                      </div>
+                    </div>
+                    <div className="frosted-panel overflow-hidden p-3">
+                      <div className="h-52 w-full overflow-hidden rounded-xl border border-slate-200">
+                        <iframe
+                          title="Jack Sparrow Boating Adventure Google Map"
+                          src={GOOGLE_MAPS_EMBED_URL}
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                          className="h-full w-full border-0"
+                          allowFullScreen
+                        />
                       </div>
                     </div>
                   </div>

@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, useRef } from 'react';
+import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer, useGLTF } from '@react-three/drei';
@@ -174,11 +174,11 @@ function ProceduralSpeedBoatFallback() {
       </mesh>
       <mesh position={[0.14, 0.28, 0]} castShadow>
         <boxGeometry args={[0.5, 0.28, 0.52]} />
-        <meshPhysicalMaterial color="#0D9488" roughness={0.22} clearcoat={1} clearcoatRoughness={0.1} />
+        <meshPhysicalMaterial color="#E03020" roughness={0.22} clearcoat={1} clearcoatRoughness={0.1} />
       </mesh>
       <mesh position={[-1.58, 0.28, 0]} castShadow>
         <boxGeometry args={[0.38, 0.32, 0.24]} />
-        <meshPhysicalMaterial color="#0F172A" roughness={0.2} metalness={0.4} clearcoat={1} clearcoatRoughness={0.1} />
+        <meshPhysicalMaterial color="#145285" roughness={0.2} metalness={0.4} clearcoat={1} clearcoatRoughness={0.1} />
       </mesh>
     </group>
   );
@@ -301,12 +301,12 @@ function VoyageRouteTrack({ cruiseCurve, reducedMotion = false }) {
     <group position={[0, -0.22, 0]}>
       {/* Soft turquoise route corridor halo */}
       <mesh geometry={haloGeometry}>
-        <meshBasicMaterial color="#14B8A6" transparent opacity={0.36} depthWrite={false} />
+        <meshBasicMaterial color="#2080C0" transparent opacity={0.36} depthWrite={false} />
       </mesh>
 
       {/* Crisp continuous inner cyan route trace */}
       <mesh geometry={coreGeometry} position={[0, 0.003, 0]}>
-        <meshBasicMaterial color="#99F6E4" transparent opacity={0.62} depthWrite={false} />
+        <meshBasicMaterial color="#7CC8F0" transparent opacity={0.62} depthWrite={false} />
       </mesh>
 
       {/* High-contrast white dashed map track markers */}
@@ -330,7 +330,7 @@ function VoyageRouteTrack({ cruiseCurve, reducedMotion = false }) {
           </mesh>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.002, 0]}>
             <circleGeometry args={[0.028, 20]} />
-            <meshBasicMaterial color="#2DD4BF" transparent opacity={0.96} depthWrite={false} />
+            <meshBasicMaterial color="#50B0E0" transparent opacity={0.96} depthWrite={false} />
           </mesh>
           <mesh
             ref={(el) => {
@@ -340,7 +340,7 @@ function VoyageRouteTrack({ cruiseCurve, reducedMotion = false }) {
             position={[0, -0.002, 0]}
           >
             <ringGeometry args={[0.062, 0.08, 24]} />
-            <meshBasicMaterial color="#5EEAD4" transparent opacity={0.6} depthWrite={false} />
+            <meshBasicMaterial color="#7CC8F0" transparent opacity={0.6} depthWrite={false} />
           </mesh>
         </group>
       ))}
@@ -508,10 +508,24 @@ function FallbackStudioEnvironment() {
 }
 
 export default function HeroBoat3D({ modelUrl = BOAT_MODEL_URL, reducedMotion = false }) {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  if (!isDesktop) return null;
+
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute right-0 top-[20%] bottom-[46%] z-[5] w-[30%] md:w-[22%] lg:w-[20%]"
+      className="hidden md:block pointer-events-none absolute right-0 top-[20%] bottom-[46%] z-[5] md:w-[22%] lg:w-[20%]"
     >
       <RenderBoundary>
         <Canvas

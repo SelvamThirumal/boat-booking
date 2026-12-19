@@ -4,11 +4,11 @@ export default function TermsPage() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="frosted-card p-8 sm:p-12 space-y-6">
           <h1 className="font-display text-4xl font-bold text-slate-950">Terms & Conditions</h1>
-          <p className="text-xs font-semibold text-teal-700">Last Updated: November 2026 • AzureLagoon Boating Pvt. Ltd.</p>
+          <p className="text-xs font-semibold text-teal-700">Last Updated: November 2026 • Jack Sparrow Boating Adventure</p>
           <section className="space-y-2 text-sm leading-relaxed text-slate-700">
             <h2 className="font-display text-2xl font-bold text-slate-950">1. Boarding & Reporting Time</h2>
             <p>
-              Guests must report at AzureLagoon Main Jetty at least 20 minutes prior to their reserved slot. Boats depart strictly on schedule to respect coastal tide windows.
+              Guests must report at Jack Sparrow Boating Adventure Main Jetty at least 20 minutes prior to their reserved slot. Boats depart strictly on schedule to respect coastal tide windows.
             </p>
           </section>
           <section className="space-y-2 text-sm leading-relaxed text-slate-700">
@@ -20,7 +20,7 @@ export default function TermsPage() {
           <section className="space-y-2 text-sm leading-relaxed text-slate-700">
             <h2 className="font-display text-2xl font-bold text-slate-950">3. Cancellations & Weather Refunds</h2>
             <p>
-              If AzureLagoon cancels a voyage due to rough sea conditions or coast guard advisories, a 100% refund or complimentary reschedule is provided. Customer cancellations made prior to the voyage date are eligible for refund per jetty policy.
+              If Jack Sparrow Boating Adventure cancels a voyage due to rough sea conditions or coast guard advisories, a 100% refund or complimentary reschedule is provided. Customer cancellations made prior to the voyage date are eligible for refund per jetty policy.
             </p>
           </section>
         </div>

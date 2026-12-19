@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
-import api, { WHATSAPP_NUMBER } from '../services/api';
+import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import api, { GOOGLE_MAPS_EMBED_URL, GOOGLE_MAPS_URL, WHATSAPP_NUMBER } from '../services/api';
 import SectionHeading from '../components/SectionHeading';
 import { HorizontalParallaxTrack, ParallaxWaveAccent } from '../components/HorizontalParallax';
 
@@ -49,11 +49,12 @@ export default function ContactPage() {
                 icon: MapPin,
                 title: 'Boarding Jetty Location',
                 value: 'Chunnambar Backwater Creek, Cuddalore Main Road, Ariyankuppam, Puducherry 605007',
+                href: GOOGLE_MAPS_URL,
               },
               {
                 icon: Phone,
-                title: 'Phone & Booking Helpline',
-                value: '+91 98765 43210 / +91 413 260 1122',
+                title: 'Phone & WhatsApp Booking Desk',
+                value: 'Call: +91 91762 78176 • WhatsApp: +91 94422 58176 / +91 96263 87980',
               },
               {
                 icon: Mail,
@@ -65,21 +66,52 @@ export default function ContactPage() {
                 title: 'Operating Hours',
                 value: 'Open Daily: 07:30 AM – 06:30 PM (Weather Permitting)',
               },
-            ].map((item) => (
-              <div key={item.title} className="frosted-panel flex items-start gap-4 p-5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-700">
-                  <item.icon className="h-5 w-5" />
+            ].map((item) =>
+              item.href ? (
+                <a
+                  key={item.title}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="frosted-panel flex items-start gap-4 p-5 transition hover:border-teal-500/60"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-700">
+                    <item.icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-950">{item.title}</h3>
+                    <p className="mt-1 text-sm text-slate-700">{item.value}</p>
+                    <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-700">
+                      Open in Google Maps <ExternalLink className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </a>
+              ) : (
+                <div key={item.title} className="frosted-panel flex items-start gap-4 p-5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-700">
+                    <item.icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-950">{item.title}</h3>
+                    <p className="mt-1 text-sm text-slate-700">{item.value}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-bold text-slate-950">{item.title}</h3>
-                  <p className="mt-1 text-sm text-slate-700">{item.value}</p>
-                </div>
-              </div>
-            ))}
+              )
+            )}
+
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-navy w-full justify-center"
+            >
+              <MapPin className="h-4 w-4" />
+              View Location on Google Maps
+            </a>
 
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                'Hello AzureLagoon! I have a question regarding boating packages.'
+                'Hello Jack Sparrow Boating Adventure! I have a question regarding boating packages.'
               )}`}
               target="_blank"
               rel="noreferrer"
@@ -154,6 +186,36 @@ export default function ContactPage() {
               </button>
             </form>
           </HorizontalParallaxTrack>
+        </div>
+
+        {/* Interactive Google Map */}
+        <div className="mt-12 frosted-card overflow-hidden p-4 sm:p-6">
+          <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-slate-950">Our Location Map</h2>
+              <p className="text-xs text-slate-600">
+                Jack Sparrow Boating Adventure • Find directions directly on Google Maps
+              </p>
+            </div>
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:underline"
+            >
+              Open Full Map <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+          <div className="h-80 w-full overflow-hidden rounded-2xl border border-slate-200 sm:h-96">
+            <iframe
+              title="Jack Sparrow Boating Adventure Google Map"
+              src={GOOGLE_MAPS_EMBED_URL}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full w-full border-0"
+              allowFullScreen
+            />
+          </div>
         </div>
       </div>
     </div>

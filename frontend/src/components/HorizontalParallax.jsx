@@ -3,7 +3,7 @@ export function HorizontalParallaxTrack({ children, className = '' }) {
 }
 
 export function ParallaxWaveAccent({ variant = 'light' }) {
-  const strokeColor = variant === 'dark' ? '#2DD4BF' : '#0D9488';
+  const strokeColor = variant === 'dark' ? '#50B0E0' : '#2080C0';
   const strokeOpacity = variant === 'dark' ? '0.16' : '0.14';
 
   return (

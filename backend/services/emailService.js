@@ -47,7 +47,7 @@ async function sendBookingConfirmationEmail(booking) {
         <p style="font-size: 13px; color: #475569;">Please arrive at the Chunnambar Main Jetty 20 minutes prior to your departure slot with a valid photo ID.</p>
       </div>
       <div style="background: #0A192F; color: #cbd5e1; padding: 16px 32px; font-size: 12px; text-align: center;">
-        AzureLagoon Boating & Coastal Tourism • Puducherry • ${process.env.SUPPORT_PHONE || '+91 98765 43210'}
+        Jack Sparrow Adventure Boating • Puducherry • ${process.env.SUPPORT_PHONE || '+91 91762 78176'}
       </div>
     </div>
   `;

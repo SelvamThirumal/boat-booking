@@ -12,6 +12,7 @@ import { ArrowRight, Compass, Waves } from 'lucide-react';
 import WaterRippleCanvas from './WaterRippleCanvas';
 import HeroBoat3D from './HeroBoat3D';
 import HeroWaveBoatDivider from './HeroWaveBoatDivider';
+import { HERO_WATER_IMAGE_URL } from '../config/themeAssets';
 
 const HERO_CONTAINER_VARIANTS = {
   hidden: { opacity: 0 },
@@ -92,8 +93,8 @@ export default function HeroSection({
           >
             <WaterRippleCanvas
               ref={waterCanvasRef}
-              src="/images/coastal-lagoon-bg.jpg"
-              alt="AzureLagoon Backwaters Aerial View"
+              src={HERO_WATER_IMAGE_URL}
+              alt="Jack Sparrow Boating Adventure Backwaters Aerial View"
               reducedMotion={Boolean(prefersReducedMotion)}
             />
           </motion.div>
@@ -128,22 +129,22 @@ export default function HeroSection({
         <div className="max-w-3xl">
           <motion.span
             variants={HERO_ITEM_VARIANTS}
-            className="inline-flex items-center gap-2 rounded-full border border-teal-300/40 bg-[#061820]/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-teal-300 backdrop-blur-sm drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#50B0E0]/45 bg-[#0C3659]/55 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#50B0E0] backdrop-blur-sm drop-shadow-[0_2px_10px_rgba(12,54,89,0.85)]"
           >
-            <Waves className="h-3.5 w-3.5 text-teal-300" />
+            <Waves className="h-3.5 w-3.5 text-[#50B0E0]" />
             Chunnambar Backwaters • Puducherry
           </motion.span>
 
           <motion.h1
             variants={HERO_ITEM_VARIANTS}
-            className="mt-5 font-display text-4xl font-bold leading-[1.08] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl"
+            className="mt-5 font-display text-4xl font-bold leading-[1.08] text-white drop-shadow-[0_2px_10px_rgba(12,54,89,0.85)] sm:text-6xl lg:text-7xl"
           >
             Discover the Beauty of the Backwaters
           </motion.h1>
 
           <motion.p
             variants={HERO_ITEM_VARIANTS}
-            className="mt-5 max-w-2xl text-base leading-relaxed text-slate-100 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-lg"
+            className="mt-5 max-w-2xl text-base leading-relaxed text-slate-100 drop-shadow-[0_2px_10px_rgba(12,54,89,0.85)] sm:text-lg"
           >
             Glide beneath emerald mangrove tunnels, race across the turquoise river mouth on twin-outboard speed boats, and anchor at secluded golden sandbars with licensed captains.
           </motion.p>
@@ -155,27 +156,27 @@ export default function HeroSection({
             </Link>
             <Link
               to="/packages"
-              className="inline-flex items-center gap-2 rounded-full border border-teal-300/40 bg-[#061820]/45 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-teal-300/75 hover:bg-teal-500/20 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#50B0E0]/45 bg-[#0C3659]/55 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-[#50B0E0]/80 hover:bg-[#2080C0]/30 drop-shadow-[0_2px_10px_rgba(12,54,89,0.85)]"
             >
               Explore Packages
-              <ArrowRight className="h-4 w-4 text-teal-300" />
+              <ArrowRight className="h-4 w-4 text-[#50B0E0]" />
             </Link>
           </motion.div>
 
           <motion.div
             variants={HERO_ITEM_VARIANTS}
-            className="mt-10 grid grid-cols-3 gap-6 max-w-lg border-t border-white/25 pt-6 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            className="mt-10 grid grid-cols-3 gap-6 max-w-lg border-t border-white/25 pt-6 text-white drop-shadow-[0_2px_10px_rgba(12,54,89,0.85)]"
           >
             <div>
-              <p className="font-display text-3xl font-bold text-teal-300">15k+</p>
+              <p className="font-display text-3xl font-bold text-[#50B0E0]">15k+</p>
               <p className="text-xs text-slate-100">Happy Voyagers</p>
             </div>
             <div>
-              <p className="font-display text-3xl font-bold text-teal-300">5</p>
+              <p className="font-display text-3xl font-bold text-[#50B0E0]">5</p>
               <p className="text-xs text-slate-100">Signature Routes</p>
             </div>
             <div>
-              <p className="font-display text-3xl font-bold text-teal-300">100%</p>
+              <p className="font-display text-3xl font-bold text-[#50B0E0]">100%</p>
               <p className="text-xs text-slate-100">ISO Life Jackets</p>
             </div>
           </motion.div>
@@ -185,29 +186,29 @@ export default function HeroSection({
         <motion.form
           variants={HERO_ITEM_VARIANTS}
           onSubmit={onQuickSearch}
-          className="mt-10 grid gap-4 rounded-2xl border border-white/20 bg-[#051822]/65 p-5 font-sans shadow-[0_20px_50px_rgba(3,12,18,0.45)] backdrop-blur-xl transition duration-300 hover:border-white/30 md:grid-cols-4 md:items-end lg:p-6"
+          className="mt-10 grid gap-4 rounded-2xl border border-white/25 bg-[#0C3659]/75 p-5 font-sans shadow-[0_20px_50px_rgba(12,54,89,0.45)] backdrop-blur-xl transition duration-300 hover:border-white/35 md:grid-cols-4 md:items-end lg:p-6"
         >
           <div>
-            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-teal-200">
+            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#7CC8F0]">
               Destination
             </label>
             <select
               value={quickBooking.destination_id}
               onChange={(e) => setQuickBooking({ ...quickBooking, destination_id: e.target.value })}
-              className="h-12 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition duration-200 hover:border-teal-300/60 hover:bg-white/15 focus:border-teal-400 focus:bg-[#07222E]/90 focus:outline-none focus:ring-2 focus:ring-teal-400/35 [color-scheme:dark]"
+              className="h-12 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition duration-200 hover:border-[#50B0E0]/60 hover:bg-white/15 focus:border-[#50B0E0] focus:bg-[#145285]/90 focus:outline-none focus:ring-2 focus:ring-[#50B0E0]/35 [color-scheme:dark]"
             >
-              <option value="" className="bg-[#061A23] text-white">
+              <option value="" className="bg-[#0C3659] text-white">
                 All Backwater Routes
               </option>
               {destinations.map((d) => (
-                <option key={d.id} value={d.id} className="bg-[#061A23] text-white">
+                <option key={d.id} value={d.id} className="bg-[#0C3659] text-white">
                   {d.name}
                 </option>
               ))}
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-teal-200">
+            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#7CC8F0]">
               Preferred Date
             </label>
             <input
@@ -215,11 +216,11 @@ export default function HeroSection({
               min={new Date().toISOString().slice(0, 10)}
               value={quickBooking.booking_date}
               onChange={(e) => setQuickBooking({ ...quickBooking, booking_date: e.target.value })}
-              className="h-12 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition duration-200 hover:border-teal-300/60 hover:bg-white/15 focus:border-teal-400 focus:bg-[#07222E]/90 focus:outline-none focus:ring-2 focus:ring-teal-400/35 [color-scheme:dark]"
+              className="h-12 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition duration-200 hover:border-[#50B0E0]/60 hover:bg-white/15 focus:border-[#50B0E0] focus:bg-[#145285]/90 focus:outline-none focus:ring-2 focus:ring-[#50B0E0]/35 [color-scheme:dark]"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-teal-200">
+            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#7CC8F0]">
               Passengers
             </label>
             <input
@@ -228,7 +229,7 @@ export default function HeroSection({
               max="28"
               value={quickBooking.passenger_count}
               onChange={(e) => setQuickBooking({ ...quickBooking, passenger_count: Number(e.target.value) })}
-              className="h-12 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition duration-200 hover:border-teal-300/60 hover:bg-white/15 focus:border-teal-400 focus:bg-[#07222E]/90 focus:outline-none focus:ring-2 focus:ring-teal-400/35 [color-scheme:dark]"
+              className="h-12 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition duration-200 hover:border-[#50B0E0]/60 hover:bg-white/15 focus:border-[#50B0E0] focus:bg-[#145285]/90 focus:outline-none focus:ring-2 focus:ring-[#50B0E0]/35 [color-scheme:dark]"
             />
           </div>
           <div>

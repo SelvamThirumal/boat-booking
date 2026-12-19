@@ -167,7 +167,7 @@ function generateBookingInvoicePdf(booking, passengers = [], res) {
     .fontSize(8.5)
     .fillColor('#64748B')
     .text(
-      'AzureLagoon Boating Pvt. Ltd. • Chunnambar Backwater Jetty, Puducherry 605007 • Support: +91 98765 43210',
+      'Jack Sparrow Adventure Boating • Puducherry • Support: +91 91762 78176',
       45,
       775,
       { align: 'center', width: 505 }

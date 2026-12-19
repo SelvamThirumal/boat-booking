@@ -13,7 +13,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Our Story"
             title="Crafting Safe, Unforgettable Backwater Voyages"
-            subtitle="Born on the shores of Chunnambar in Puducherry, AzureLagoon Boating blends maritime heritage, eco-conscious mangrove touring, and hospital-clean safety standards."
+            subtitle="Born on the shores of Chunnambar in Puducherry, Jack Sparrow Boating Adventure blends maritime heritage, eco-conscious mangrove touring, and hospital-clean safety standards."
           />
         </HorizontalParallaxTrack>
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
               <div className="h-[460px] w-full overflow-hidden rounded-3xl border border-white/80 shadow-xl">
                 <img
                   src={resolveAssetUrl('/uploads/seed/boat-captain.jpg')}
-                  alt="AzureLagoon Lead Captain"
+                  alt="Jack Sparrow Boating Adventure Lead Captain"
                   className="h-full w-full scale-[1.01] object-cover"
                 />
               </div>

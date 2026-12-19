@@ -1,0 +1,5 @@
+ALTER TABLE bookings
+  MODIFY COLUMN customer_email VARCHAR(160) NULL;
+
+ALTER TABLE contact_messages
+  MODIFY COLUMN email VARCHAR(160) NULL;

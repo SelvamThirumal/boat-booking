@@ -260,7 +260,7 @@ export default function BookingPage() {
           key: order.keyId,
           amount: order.amount,
           currency: order.currency,
-          name: 'AzureLagoon Boating',
+          name: 'Jack Sparrow Boating Adventure',
           description: `${selectedPackage?.name} (${booking.booking_code})`,
           order_id: order.orderId,
           prefill: {
@@ -268,7 +268,7 @@ export default function BookingPage() {
             email: form.customer_email || undefined,
             contact: form.customer_phone,
           },
-          theme: { color: '#0D9488' },
+          theme: { color: '#E03020' },
           handler: async (response) => {
             try {
               await api.post('/payments/verify', {

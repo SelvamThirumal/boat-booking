@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Anchor, Compass, Menu, X, ShieldCheck } from 'lucide-react';
+import { Compass, Menu, X, ShieldCheck } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -41,17 +41,21 @@ export default function Navbar() {
           : 'bg-gradient-to-b from-navy-950/75 via-navy-950/35 to-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500 text-white shadow-md transition-transform group-hover:scale-105">
-            <Anchor className="h-5 w-5" />
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
+        <Link to="/" className="flex items-center gap-3 group">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-md transition-transform group-hover:scale-105 sm:h-16 sm:w-16">
+            <img
+              src="/images/jack-sparrow-logo.jpg"
+              alt="Jack Sparrow Boating Adventure Logo"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <span className="font-display text-xl font-bold tracking-wide text-white sm:text-2xl">
-              AzureLagoon
+              Jack Sparrow
             </span>
-            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-teal-400">
-              Backwater Voyages
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#FFA500]">
+              Boating Adventure
             </p>
           </div>
         </Link>
@@ -63,7 +67,7 @@ export default function Navbar() {
               to={item.to}
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors ${
-                  isActive ? 'text-teal-400' : 'text-white/85 hover:text-teal-300'
+                  isActive ? 'text-[#50B0E0]' : 'text-white/85 hover:text-[#7CC8F0]'
                 }`
               }
             >
@@ -98,7 +102,7 @@ export default function Navbar() {
                 to={item.to}
                 className={({ isActive }) =>
                   `rounded-xl px-3 py-2.5 text-sm font-medium ${
-                    isActive ? 'bg-teal-500/20 text-teal-300' : 'text-white/85 hover:bg-white/5'
+                    isActive ? 'bg-[#2080C0]/25 text-[#50B0E0]' : 'text-white/85 hover:bg-white/5'
                   }`
                 }
               >
@@ -113,7 +117,7 @@ export default function Navbar() {
             </Link>
             <Link
               to="/admin/login"
-              className="mt-1 flex items-center justify-center gap-1.5 text-xs text-white/50 hover:text-teal-300"
+              className="mt-1 flex items-center justify-center gap-1.5 text-xs text-white/50 hover:text-[#50B0E0]"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               Admin Portal

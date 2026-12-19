@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
-  Anchor,
   BookOpen,
   CalendarCheck,
   Clock,
@@ -56,13 +55,17 @@ export default function AdminLayout() {
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
-            <Link to="/admin" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500 text-white">
-                <Anchor className="h-5 w-5" />
+            <Link to="/admin" className="flex items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm">
+                <img
+                  src="/images/jack-sparrow-logo.jpg"
+                  alt="Jack Sparrow Boating Adventure Logo"
+                  className="h-full w-full object-contain"
+                />
               </div>
               <div>
-                <p className="font-display text-lg font-bold leading-none">AzureLagoon</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-widest text-teal-400">Admin Portal</p>
+                <p className="font-display text-lg font-bold leading-none">Jack Sparrow</p>
+                <p className="mt-0.5 text-[10px] uppercase tracking-widest text-[#50B0E0]">Boating Adventure</p>
               </div>
             </Link>
             <button type="button" onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-400">
@@ -98,7 +101,7 @@ export default function AdminLayout() {
               className="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5 text-xs font-medium text-slate-300 hover:bg-white/10"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Compass className="h-3.5 w-3.5 text-teal-400" /> View Live Site
+                <Compass className="h-3.5 w-3.5 text-[#50B0E0]" /> View Live Site
               </span>
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>

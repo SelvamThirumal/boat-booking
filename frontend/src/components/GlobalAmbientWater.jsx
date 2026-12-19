@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
-import { BACKGROUND_WATER_IMAGE_URL } from '../config/themeAssets';
+import { getPageBackgroundImageUrl } from '../config/themeAssets';
 import WaterRippleCanvas from './WaterRippleCanvas';
 
 export default function GlobalAmbientWater() {
   const waterCanvasRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+  const location = useLocation();
+  const pageBackgroundUrl = getPageBackgroundImageUrl(location.pathname);
 
   useEffect(() => {
     if (prefersReducedMotion) return undefined;
@@ -27,13 +30,14 @@ export default function GlobalAmbientWater() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0A2530]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0C3659]"
     >
       {/* Bright full-page Chunnambar Backwaters water wave/ripple layer */}
       <div className="absolute inset-0 opacity-95">
         <WaterRippleCanvas
+          key={pageBackgroundUrl}
           ref={waterCanvasRef}
-          src={BACKGROUND_WATER_IMAGE_URL}
+          src={pageBackgroundUrl}
           alt=""
           maxDpr={2}
           reducedMotion={Boolean(prefersReducedMotion)}
@@ -47,7 +51,7 @@ export default function GlobalAmbientWater() {
             className="animate-water-shimmer absolute inset-0 mix-blend-soft-light opacity-70"
             style={{
               background:
-                'radial-gradient(ellipse 52% 34% at 24% 28%, rgba(45, 212, 191, 0.28) 0%, rgba(255, 250, 235, 0.16) 45%, transparent 75%), radial-gradient(ellipse 48% 30% at 78% 70%, rgba(20, 184, 166, 0.25) 0%, rgba(255, 255, 255, 0.14) 45%, transparent 75%)',
+                'radial-gradient(ellipse 52% 34% at 24% 28%, rgba(80, 176, 224, 0.28) 0%, rgba(255, 250, 235, 0.16) 45%, transparent 75%), radial-gradient(ellipse 48% 30% at 78% 70%, rgba(32, 128, 192, 0.25) 0%, rgba(255, 255, 255, 0.14) 45%, transparent 75%)',
             }}
           />
         )}
@@ -60,21 +64,21 @@ export default function GlobalAmbientWater() {
           <path
             d="M-100 180 Q 260 120 620 180 T 1340 180 T 1640 180"
             fill="none"
-            stroke="#2DD4BF"
+            stroke="#50B0E0"
             strokeOpacity="0.25"
             strokeWidth="1.5"
           />
           <path
             d="M-100 440 Q 280 500 660 440 T 1380 440 T 1640 440"
             fill="none"
-            stroke="#5EEAD4"
+            stroke="#7CC8F0"
             strokeOpacity="0.2"
             strokeWidth="1.5"
           />
           <path
             d="M-100 720 Q 320 660 720 720 T 1440 720 T 1680 720"
             fill="none"
-            stroke="#2DD4BF"
+            stroke="#50B0E0"
             strokeOpacity="0.22"
             strokeWidth="1.5"
           />

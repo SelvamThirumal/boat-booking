@@ -37,6 +37,8 @@ npm run seed
 
 `npm run seed` drops and recreates the app tables, so do not run it against a database containing data you need.
 
+To add only the sample catalog and bundled images to an existing initialized database, run `npm run seed:catalog` from `backend`. This repeatable command does not drop tables or create admin accounts, users, bookings, or payments. It inserts missing catalog rows and leaves matching existing slugs untouched. It uses the database configured by `backend/.env`; confirm that `DB_NAME` points to the intended database before running it.
+
 ### 2. Start the backend API
 
 ```bash
@@ -108,6 +110,14 @@ Replace the GitHub URL placeholders with the empty repository you created before
    cmd /c "mysql --host=YOUR_DB_HOST --port=YOUR_DB_PORT --user=YOUR_DB_USER --password --database=YOUR_DB_NAME < database\schema.sql"
    ```
 
+   For an existing live database created from the earlier schema, do **not** import `schema.sql` (it drops tables). Run the one-time nullable-email migration instead, using your TiDB connection details:
+
+   ```powershell
+   cmd /c "mysql --host=YOUR_DB_HOST --port=YOUR_DB_PORT --user=YOUR_DB_USER --password --database=YOUR_DB_NAME < database\migrations\guest_bookings_chat.sql"
+   ```
+
+   To populate an initialized database with the app's sample destinations, boats, packages, schedules, and bundled gallery images, configure the backend's database environment and run `npm run seed:catalog` from `backend`. It is repeatable, only inserts missing catalog slugs, and does not add demo accounts or sample bookings. The full `npm run seed` command is destructive; do not use it on a live database.
+
 3. Only for a new database where you intentionally want demo content, import the sample rows too:
 
    ```powershell
@@ -115,6 +125,8 @@ Replace the GitHub URL placeholders with the empty repository you created before
    ```
 
    Do not load demo accounts onto a live site. The schema import drops/recreates tables; back up any data first. Alternatively, configure the backend environment in the next step and run `npm run seed` from `backend` for a new database; it imports both SQL files.
+
+   For a live database that needs only an administrator, configure the backend's `DB_*` environment variables to point to that database, then run `npm run admin:create` from `backend`. The command prompts for the administrator details, masks the password, hashes it with bcrypt, and inserts one active `super_admin`. It does not run automatically or import demo data. Do not commit the database credentials.
 
 ### 3. Deploy the backend to Render or Railway
 
@@ -138,6 +150,11 @@ Add these environment variables in the host dashboard (do not put production sec
 | `JWT_SECRET`, `ADMIN_JWT_SECRET` | Two different random secrets, each at least 32 characters |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Matching Razorpay test or live credentials |
 | `RAZORPAY_TEST_SIMULATION` | `false` when using Razorpay credentials |
+| `WHATSAPP_ACCESS_TOKEN` | Meta WhatsApp Cloud API access token (keep only in Render) |
+| `WHATSAPP_PHONE_NUMBER_ID` | Meta WhatsApp Business phone-number ID |
+| `WHATSAPP_ADMIN_PHONE` | Admin recipient number in international format, digits only |
+| `WHATSAPP_GRAPH_API_VERSION` | Graph API version, defaults to `v27.0` |
+| `WHATSAPP_BOOKING_TEMPLATE`, `WHATSAPP_TEMPLATE_LANGUAGE` | Approved template name and locale; default `booking_admin_notification` / `en_US` |
 
 Generate each JWT secret separately in PowerShell with:
 
@@ -146,6 +163,10 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
 Set `PORT` only if the host requires it; the server listens on the host-provided `PORT` or `5000` locally. Add SMTP variables (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`) if booking emails should be sent.
+
+Automatic admin WhatsApp notifications use Meta's Cloud API; create and get approval for a WhatsApp message template named `booking_admin_notification` (or set your approved template name in Render). Its body must accept ten text placeholders, in order: booking code, customer name, customer phone, package, boat, date and slot, passenger count, total amount, booking status, and payment status. Set the Meta access token, phone-number ID, and admin recipient in Render only. The admin recipient must have opted in to receive notifications. If these values are missing or the API/template rejects a message, the booking is still saved in the dashboard and the customer is shown the notification status.
+
+Guest bookings require a name and phone number; email is optional. A phone number submitted to the chatbot is stored as a contact message in the Admin Dashboard and does not open WhatsApp. Configure the nullable-email migration above before deploying this version to an existing database.
 
 After deployment, check `https://<YOUR-BACKEND-HOST>/api/health`. It should report `"database":"connected"`.
 

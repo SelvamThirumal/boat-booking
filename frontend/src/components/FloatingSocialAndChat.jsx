@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import {
   Anchor,
@@ -7,7 +8,6 @@ import {
   CheckCircle2,
   Clock,
   Lock,
-  MessageCircle,
   Phone,
   Send,
   Users,
@@ -24,22 +24,6 @@ function getTodayISTDate() {
   const now = new Date();
   const ist = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
   return ist.toISOString().slice(0, 10);
-}
-
-function FacebookIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
-      <path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.6v3h2.6V21h3.3z" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
-      <path d="M7.8 3h8.4A4.8 4.8 0 0 1 21 7.8v8.4a4.8 4.8 0 0 1-4.8 4.8H7.8A4.8 4.8 0 0 1 3 16.2V7.8A4.8 4.8 0 0 1 7.8 3zm0 1.8A3 3 0 0 0 4.8 7.8v8.4a3 3 0 0 0 3 3h8.4a3 3 0 0 0 3-3V7.8a3 3 0 0 0-3-3H7.8zm9.1 1.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 7.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 1.8A2.7 2.7 0 1 0 14.7 12 2.7 2.7 0 0 0 12 9.3z" />
-    </svg>
-  );
 }
 
 export default function FloatingSocialAndChat() {
@@ -195,7 +179,7 @@ export default function FloatingSocialAndChat() {
       {chatOpen && (
         <div
           role="dialog"
-          aria-label="AzureLagoon Boating Concierge Chatbot"
+          aria-label="Jack Sparrow Boating Adventure Concierge Chatbot"
           className="flex max-h-[calc(100vh-7.5rem)] w-[calc(100vw-2rem)] max-w-[385px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-950 shadow-2xl"
         >
           {/* Header */}
@@ -205,8 +189,8 @@ export default function FloatingSocialAndChat() {
                 <Bot className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-bold leading-tight">AzureLagoon Concierge</p>
-                <p className="text-[11px] text-teal-300">
+                <p className="text-sm font-bold leading-tight">Jack Sparrow Concierge</p>
+                <p className="text-[11px] text-[#50B0E0]">
                   {isUnlocked ? `Verified: ${capturedPhone}` : 'Phone required to unlock'}
                 </p>
               </div>
@@ -244,7 +228,7 @@ export default function FloatingSocialAndChat() {
                     required
                     value={phoneInput}
                     onChange={(e) => setPhoneInput(e.target.value)}
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 91762 78176"
                     className="input-field !py-2.5 !pl-10"
                   />
                 </div>
@@ -475,35 +459,35 @@ export default function FloatingSocialAndChat() {
           href={FACEBOOK_URL}
           target="_blank"
           rel="noreferrer"
-          aria-label="Follow AzureLagoon on Facebook"
+          aria-label="Follow Jack Sparrow Boating Adventure on Facebook"
           title="Facebook"
           className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-lg ring-2 ring-white/80 transition hover:scale-110 sm:h-12 sm:w-12"
         >
-          <FacebookIcon />
+          <FaFacebookF className="h-5 w-5" aria-hidden="true" />
         </a>
 
         <a
           href={INSTAGRAM_URL}
           target="_blank"
           rel="noreferrer"
-          aria-label="Follow AzureLagoon on Instagram"
+          aria-label="Follow Jack Sparrow Boating Adventure on Instagram"
           title="Instagram"
           className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-lg ring-2 ring-white/80 transition hover:scale-110 sm:h-12 sm:w-12"
         >
-          <InstagramIcon />
+          <FaInstagram className="h-5 w-5" aria-hidden="true" />
         </a>
 
         <a
           href={buildAdminWhatsAppUrl(
-            'Hello AzureLagoon Admin! I would like to inquire about boat bookings and available slots.'
+            'Hello Jack Sparrow Boating Adventure Admin! I would like to inquire about boat bookings and available slots.'
           )}
           target="_blank"
           rel="noreferrer"
           aria-label="Chat on WhatsApp"
           title="WhatsApp Admin"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg ring-2 ring-white/80 transition hover:scale-110 hover:bg-emerald-400 sm:h-12 sm:w-12"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-2 ring-white/80 transition hover:scale-110 hover:bg-[#20BA5A] sm:h-12 sm:w-12"
         >
-          <MessageCircle className="h-5 w-5" />
+          <FaWhatsapp className="h-6 w-6" aria-hidden="true" />
         </a>
 
         <button
@@ -511,13 +495,13 @@ export default function FloatingSocialAndChat() {
           onClick={() => setChatOpen((prev) => !prev)}
           aria-label={chatOpen ? 'Close Boating Chatbot' : 'Open Boating Chatbot'}
           title="Boat & Slot Assistant"
-          className="relative flex h-12 w-12 items-center justify-center rounded-full bg-navy-900 text-teal-300 shadow-xl ring-2 ring-teal-300/80 transition hover:scale-110 hover:bg-navy-800 sm:h-13 sm:w-13"
+          className="relative flex h-12 w-12 items-center justify-center rounded-full bg-navy-900 text-[#50B0E0] shadow-xl ring-2 ring-[#50B0E0]/80 transition hover:scale-110 hover:bg-navy-800 sm:h-13 sm:w-13"
         >
           {chatOpen ? <X className="h-5 w-5" /> : <Bot className="h-6 w-6" />}
           {!chatOpen && (
             <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75" />
-              <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-teal-400" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E03020] opacity-75" />
+              <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#E03020]" />
             </span>
           )}
         </button>

@@ -195,7 +195,7 @@ CREATE TABLE bookings (
   booking_date DATE NOT NULL,
   passenger_count INT UNSIGNED NOT NULL,
   customer_name VARCHAR(120) NOT NULL,
-  customer_email VARCHAR(160) NOT NULL,
+  customer_email VARCHAR(160) NULL,
   customer_phone VARCHAR(25) NOT NULL,
   special_requests TEXT NULL,
   coupon_id INT UNSIGNED NULL,
@@ -366,7 +366,7 @@ CREATE TABLE faqs (
 CREATE TABLE contact_messages (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   full_name VARCHAR(120) NOT NULL,
-  email VARCHAR(160) NOT NULL,
+  email VARCHAR(160) NULL,
   phone VARCHAR(25) NULL,
   subject VARCHAR(200) NOT NULL,
   message TEXT NOT NULL,

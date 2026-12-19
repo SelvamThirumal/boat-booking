@@ -7,7 +7,7 @@ export default function HeroWaveBoatDivider({ reducedMotion = false }) {
       className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 overflow-hidden sm:h-36"
     >
       {/* Subtle bottom vignette to guarantee zero hard edge behind translucent waves */}
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent via-[#09171a]/55 to-[#09171a]" />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent via-[#0C3659]/55 to-[#0C3659]" />
 
       {/* Wave Layer 1: Back translucent teal crest */}
       <motion.div
@@ -22,12 +22,12 @@ export default function HeroWaveBoatDivider({ reducedMotion = false }) {
         >
           <path
             d="M0,48 C240,12 480,84 720,48 C960,12 1200,84 1440,48 C1680,12 1920,84 2160,48 C2400,12 2640,84 2880,48 L2880,120 L0,120 Z"
-            fill="rgba(13, 148, 136, 0.28)"
+            fill="rgba(32, 128, 192, 0.30)"
           />
           <path
             d="M0,48 C240,12 480,84 720,48 C960,12 1200,84 1440,48 C1680,12 1920,84 2160,48 C2400,12 2640,84 2880,48"
             fill="none"
-            stroke="rgba(94, 234, 212, 0.35)"
+            stroke="rgba(80, 176, 224, 0.42)"
             strokeWidth="1.5"
           />
         </svg>
@@ -69,15 +69,15 @@ export default function HeroWaveBoatDivider({ reducedMotion = false }) {
             >
               <path
                 d="M74 10 C56 8, 38 11, 14 10"
-                stroke="#5EEAD4"
-                strokeOpacity="0.65"
+                stroke="#50B0E0"
+                strokeOpacity="0.7"
                 strokeWidth="1.8"
                 strokeLinecap="round"
               />
               <path
                 d="M70 14 C52 13, 34 15, 6 14"
-                stroke="#CCFBF1"
-                strokeOpacity="0.4"
+                stroke="#BAE6FD"
+                strokeOpacity="0.45"
                 strokeWidth="1.2"
                 strokeLinecap="round"
                 strokeDasharray="6 5"
@@ -87,8 +87,8 @@ export default function HeroWaveBoatDivider({ reducedMotion = false }) {
                 cy="12"
                 rx="8"
                 ry="2.2"
-                stroke="#99F6E4"
-                strokeOpacity="0.45"
+                stroke="#7CC8F0"
+                strokeOpacity="0.5"
                 strokeWidth="1"
               />
             </motion.svg>
@@ -106,36 +106,36 @@ export default function HeroWaveBoatDivider({ reducedMotion = false }) {
             {/* Arched thatched / teak houseboat cabin */}
             <path
               d="M17 20 C19 9, 38 9, 44 20 Z"
-              fill="#0B2D36"
-              stroke="#5EEAD4"
+              fill="#0D2D52"
+              stroke="#50B0E0"
               strokeWidth="1.4"
             />
             {/* Cabin ridge trim */}
             <path
               d="M21 15 C26 11.5, 35 11.5, 40 15"
-              stroke="#2DD4BF"
-              strokeOpacity="0.7"
+              stroke="#7CC8F0"
+              strokeOpacity="0.75"
               strokeWidth="1.1"
               strokeLinecap="round"
             />
-            {/* Warm cabin windows & bow lantern */}
-            <circle cx="26" cy="17" r="1.4" fill="#FDE68A" />
-            <circle cx="32" cy="17" r="1.4" fill="#FDE68A" />
-            <circle cx="38" cy="17" r="1.4" fill="#FDE68A" />
-            <circle cx="55" cy="19.5" r="1.3" fill="#FDE68A" />
+            {/* Cabin & hull windows */}
+            <circle cx="26" cy="17" r="1.4" fill="#FFFFFF" />
+            <circle cx="32" cy="17" r="1.4" fill="#FFFFFF" />
+            <circle cx="38" cy="17" r="1.4" fill="#FFFFFF" />
+            <circle cx="55" cy="19.5" r="1.3" fill="#BAE6FD" />
 
             {/* Curved Kerala-style backwater canoe hull */}
             <path
               d="M4 20 C12 20.5, 52 20.5, 64 16 C61 23, 52 27.5, 34 27.5 C16 27.5, 7 24.5, 4 20 Z"
-              fill="#0F766E"
-              stroke="#99F6E4"
+              fill="#E03020"
+              stroke="#BAE6FD"
               strokeWidth="1.3"
             />
             {/* Hull waterline highlight */}
             <path
               d="M10 23.5 C24 25, 46 24.8, 59 20.8"
-              stroke="#CCFBF1"
-              strokeOpacity="0.75"
+              stroke="#FFFFFF"
+              strokeOpacity="0.8"
               strokeWidth="1"
               strokeLinecap="round"
             />
@@ -156,12 +156,12 @@ export default function HeroWaveBoatDivider({ reducedMotion = false }) {
         >
           <path
             d="M0,46 C220,82 500,14 720,46 C940,78 1220,14 1440,46 C1660,78 1940,14 2160,46 C2380,78 2660,14 2880,46 L2880,110 L0,110 Z"
-            fill="rgba(9, 43, 49, 0.72)"
+            fill="rgba(20, 82, 133, 0.78)"
           />
           <path
             d="M0,46 C220,82 500,14 720,46 C940,78 1220,14 1440,46 C1660,78 1940,14 2160,46 C2380,78 2660,14 2880,46"
             fill="none"
-            stroke="rgba(45, 212, 191, 0.3)"
+            stroke="rgba(80, 176, 224, 0.36)"
             strokeWidth="1.3"
           />
         </svg>
@@ -180,12 +180,12 @@ export default function HeroWaveBoatDivider({ reducedMotion = false }) {
         >
           <path
             d="M0,32 C240,6 480,58 720,32 C960,6 1200,58 1440,32 C1680,6 1920,58 2160,32 C2400,6 2640,58 2880,32 L2880,80 L0,80 Z"
-            fill="#09171a"
+            fill="#0C3659"
           />
           <path
             d="M0,32 C240,6 480,58 720,32 C960,6 1200,58 1440,32 C1680,6 1920,58 2160,32 C2400,6 2640,58 2880,32"
             fill="none"
-            stroke="rgba(45, 212, 191, 0.22)"
+            stroke="rgba(80, 176, 224, 0.28)"
             strokeWidth="1.2"
           />
         </svg>

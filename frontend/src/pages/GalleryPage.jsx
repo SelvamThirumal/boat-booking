@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import api, { resolveAssetUrl } from '../services/api';
 import SectionHeading from '../components/SectionHeading';
@@ -22,6 +23,17 @@ export default function GalleryPage() {
       .catch(console.error)
       .finally(() => setLoading(false));
   }, [category]);
+
+  useEffect(() => {
+    if (lightboxIdx === null) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      if (e.key === 'ArrowLeft') setLightboxIdx((prev) => (prev > 0 ? prev - 1 : items.length - 1));
+      if (e.key === 'ArrowRight') setLightboxIdx((prev) => (prev < items.length - 1 ? prev + 1 : 0));
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIdx, items.length]);
 
   return (
     <div className="relative pt-28 pb-20 overflow-x-clip">
@@ -87,46 +99,78 @@ export default function GalleryPage() {
         )}
       </div>
 
-      {/* Lightbox Modal */}
-      {lightboxIdx !== null && items[lightboxIdx] && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/95 p-4 backdrop-blur-md">
-          <button
-            type="button"
+      {/* Lightbox Modal (portaled above Navbar with transparent backdrop) */}
+      {lightboxIdx !== null &&
+        items[lightboxIdx] &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={items[lightboxIdx].title || 'Gallery image preview'}
             onClick={() => setLightboxIdx(null)}
-            className="absolute right-6 top-6 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-white/20 p-4 backdrop-blur-md"
           >
-            <X className="h-6 w-6" />
-          </button>
+            <button
+              type="button"
+              aria-label="Close image preview"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIdx(null);
+              }}
+              className="fixed right-5 top-5 z-[90] flex h-11 w-11 items-center justify-center rounded-full border border-teal-200 bg-white/95 text-teal-700 shadow-xl transition hover:scale-105 hover:bg-teal-600 hover:text-white"
+            >
+              <X className="h-6 w-6" />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setLightboxIdx((prev) => (prev > 0 ? prev - 1 : items.length - 1))}
-            className="absolute left-4 rounded-full bg-white/15 p-3 text-white hover:bg-white/25"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </button>
+            <button
+              type="button"
+              aria-label="Previous image"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIdx((prev) => (prev > 0 ? prev - 1 : items.length - 1));
+              }}
+              className="absolute left-4 z-[85] rounded-full border border-slate-200 bg-white/90 p-3 text-slate-950 shadow-lg transition hover:scale-105 hover:bg-white sm:left-6"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
 
-          <div className="max-w-4xl text-center text-white">
-            <div className="mx-auto inline-block overflow-hidden rounded-2xl shadow-2xl">
-              <img
-                src={resolveAssetUrl(items[lightboxIdx].image_url)}
-                alt={items[lightboxIdx].title}
-                className="max-h-[75vh] w-auto scale-[1.01] object-contain"
-              />
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl text-center"
+            >
+              <div className="mx-auto inline-block overflow-hidden rounded-2xl border border-white/70 bg-white/80 p-1.5 shadow-2xl backdrop-blur-sm">
+                <img
+                  src={resolveAssetUrl(items[lightboxIdx].image_url)}
+                  alt={items[lightboxIdx].title}
+                  className="max-h-[72vh] w-auto rounded-xl object-contain"
+                />
+              </div>
+              <div className="mx-auto mt-3 inline-block rounded-2xl border border-white/75 bg-white/90 px-5 py-2.5 shadow-lg backdrop-blur-md">
+                <h3 className="font-display text-lg font-bold text-slate-950 sm:text-xl">
+                  {items[lightboxIdx].title}
+                </h3>
+                {items[lightboxIdx].caption && (
+                  <p className="mt-0.5 text-xs text-slate-700 sm:text-sm">
+                    {items[lightboxIdx].caption}
+                  </p>
+                )}
+              </div>
             </div>
-            <h3 className="mt-4 font-display text-2xl font-bold text-white">{items[lightboxIdx].title}</h3>
-            <p className="mt-1 text-sm text-slate-200">{items[lightboxIdx].caption}</p>
-          </div>
 
-          <button
-            type="button"
-            onClick={() => setLightboxIdx((prev) => (prev < items.length - 1 ? prev + 1 : 0))}
-            className="absolute right-4 rounded-full bg-white/15 p-3 text-white hover:bg-white/25"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              aria-label="Next image"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIdx((prev) => (prev < items.length - 1 ? prev + 1 : 0));
+              }}
+              className="absolute right-4 z-[85] rounded-full border border-slate-200 bg-white/90 p-3 text-slate-950 shadow-lg transition hover:scale-105 hover:bg-white sm:right-6"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

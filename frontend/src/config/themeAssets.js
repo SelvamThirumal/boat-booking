@@ -8,9 +8,48 @@ import { resolveAssetUrl } from '../services/api';
  * 2) Import an image directly from `src/assets/...` and assign it below, OR
  * 3) Pass any CORS-enabled external HTTPS URL.
  */
-export const BACKGROUND_WATER_IMAGE_PATH = '/images/coastal-lagoon-bg.jpg';
+export const HERO_WATER_IMAGE_PATH = '/images/backgrounds/scenic-river-mouth.jpg';
+export const HERO_WATER_IMAGE_URL = resolveAssetUrl(HERO_WATER_IMAGE_PATH);
+
+export const BACKGROUND_WATER_IMAGE_PATH = '/images/backgrounds/green-mangrove-tunnel.jpg';
 
 export const BACKGROUND_WATER_IMAGE_URL = resolveAssetUrl(BACKGROUND_WATER_IMAGE_PATH);
+
+export const PAGE_BACKGROUND_MAP = {
+  '/': '/images/backgrounds/green-mangrove-tunnel.jpg',
+  '/destinations': '/images/coastal-lagoon-bg.jpg',
+  '/packages': '/images/backgrounds/speed-boat-blue-water.jpg',
+  '/booking': '/images/backgrounds/happy-tourists-boat.jpg',
+  '/gallery': '/images/backgrounds/sunset-boating.jpg',
+  '/about': '/images/backgrounds/about-backwater-bg.jpg',
+  '/contact': '/images/backgrounds/fishing-harbour.jpg',
+  '/blog': '/images/backgrounds/paradise-beach.jpg',
+  '/faq': '/images/backgrounds/safety-life-jacket.jpg',
+  '/privacy-policy': '/images/backgrounds/premium-family-boat.jpg',
+  '/terms-and-conditions': '/images/backgrounds/mangrove-forest-ride.jpg',
+};
+
+export function getPageBackgroundImageUrl(pathname = '/') {
+  const cleanPath = String(pathname || '/').toLowerCase();
+
+  if (PAGE_BACKGROUND_MAP[cleanPath]) {
+    return resolveAssetUrl(PAGE_BACKGROUND_MAP[cleanPath]);
+  }
+  if (cleanPath.startsWith('/packages/')) {
+    return resolveAssetUrl('/images/backgrounds/mangrove-forest-ride.jpg');
+  }
+  if (cleanPath.startsWith('/boats/')) {
+    return resolveAssetUrl('/images/backgrounds/premium-family-boat.jpg');
+  }
+  if (cleanPath.startsWith('/booking/confirmation/')) {
+    return resolveAssetUrl('/images/backgrounds/sunset-boating.jpg');
+  }
+  if (cleanPath.startsWith('/blog/')) {
+    return resolveAssetUrl('/images/backgrounds/paradise-beach.jpg');
+  }
+
+  return BACKGROUND_WATER_IMAGE_URL;
+}
 
 /**
  * Ride-matched boat & route images shown in the Booking Preview / Checkout Summary

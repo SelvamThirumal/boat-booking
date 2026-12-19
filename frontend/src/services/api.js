@@ -2,9 +2,18 @@ import axios from 'axios';
 
 export const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 export const ASSET_BASE_URL = import.meta.env.VITE_ASSET_URL || '';
-export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '919876543210';
+export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '919442258176';
+export const SECONDARY_WHATSAPP_NUMBER = '919626387980';
+export const PRIMARY_CALL_PHONE = '+91 91762 78176';
 export const FACEBOOK_URL = import.meta.env.VITE_FACEBOOK_URL || 'https://www.facebook.com/';
-export const INSTAGRAM_URL = import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/';
+export const INSTAGRAM_URL =
+  import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/jack_sparrow_adventure_boating/';
+export const GOOGLE_MAPS_URL =
+  import.meta.env.VITE_GOOGLE_MAPS_URL ||
+  'https://www.google.com/maps/place//@11.6675453,78.1457427,13z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D';
+export const GOOGLE_MAPS_EMBED_URL =
+  import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL ||
+  'https://maps.google.com/maps?q=11.6675453,78.1457427&z=13&output=embed';
 
 export function buildAdminWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -36,7 +45,7 @@ export function buildBookingAdminWhatsAppMessage({
       : 'FULL BOAT BOOKING';
 
   return [
-    `*New ${typeLabel} - AzureLagoon*`,
+    `*New ${typeLabel} - Jack Sparrow Boating Adventure*`,
     `Booking Ref: ${bookingCode}`,
     `Status: ${String(bookingStatus || 'confirmed').toUpperCase()} (${String(paymentStatus || 'paid').toUpperCase()})`,
     `Guest: ${customerName || 'Guest'}`,
