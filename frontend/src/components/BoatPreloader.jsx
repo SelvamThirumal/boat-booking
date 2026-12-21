@@ -157,7 +157,7 @@ export default function BoatPreloader() {
                       width="13"
                       height="7.6"
                       rx="3"
-                      fill="#E03020"
+                      fill="#0D9488"
                     />
                     {/* Fore deck accent */}
                     <path
@@ -194,7 +194,7 @@ export default function BoatPreloader() {
                     : { x: ['-100%', '100%'] }
                 }
                 transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-                className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#E03020] to-transparent"
+                className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-teal-400 to-transparent"
               />
             </div>
           </div>

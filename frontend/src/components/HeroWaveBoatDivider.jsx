@@ -127,7 +127,7 @@ export default function HeroWaveBoatDivider({ reducedMotion = false }) {
             {/* Curved Kerala-style backwater canoe hull */}
             <path
               d="M4 20 C12 20.5, 52 20.5, 64 16 C61 23, 52 27.5, 34 27.5 C16 27.5, 7 24.5, 4 20 Z"
-              fill="#E03020"
+              fill="#0F766E"
               stroke="#BAE6FD"
               strokeWidth="1.3"
             />

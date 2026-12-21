@@ -268,7 +268,7 @@ export default function BookingPage() {
             email: form.customer_email || undefined,
             contact: form.customer_phone,
           },
-          theme: { color: '#E03020' },
+          theme: { color: '#0D9488' },
           handler: async (response) => {
             try {
               await api.post('/payments/verify', {

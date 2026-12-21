@@ -174,7 +174,7 @@ function ProceduralSpeedBoatFallback() {
       </mesh>
       <mesh position={[0.14, 0.28, 0]} castShadow>
         <boxGeometry args={[0.5, 0.28, 0.52]} />
-        <meshPhysicalMaterial color="#E03020" roughness={0.22} clearcoat={1} clearcoatRoughness={0.1} />
+        <meshPhysicalMaterial color="#0D9488" roughness={0.22} clearcoat={1} clearcoatRoughness={0.1} />
       </mesh>
       <mesh position={[-1.58, 0.28, 0]} castShadow>
         <boxGeometry args={[0.38, 0.32, 0.24]} />
