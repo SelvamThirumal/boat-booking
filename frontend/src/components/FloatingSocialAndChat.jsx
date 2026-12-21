@@ -174,16 +174,16 @@ export default function FloatingSocialAndChat() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 font-sans sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2.5 font-sans sm:bottom-6 sm:right-6 sm:flex-row sm:items-end sm:gap-3">
       {/* Chatbot Panel */}
       {chatOpen && (
         <div
           role="dialog"
           aria-label="Jack Sparrow Boating Adventure Concierge Chatbot"
-          className="flex max-h-[calc(100vh-7.5rem)] w-[calc(100vw-2rem)] max-w-[385px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-950 shadow-2xl"
+          className="flex max-h-[calc(100dvh-10.5rem)] w-[calc(100vw-1.5rem)] max-w-[385px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-950 shadow-2xl sm:max-h-[calc(100dvh-7.5rem)]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between bg-navy-900 px-5 py-3.5 text-white">
+          <div className="flex shrink-0 items-center justify-between bg-navy-900 px-5 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500 text-white shadow">
                 <Bot className="h-5 w-5" />
@@ -207,7 +207,7 @@ export default function FloatingSocialAndChat() {
 
           {!isUnlocked ? (
             /* Phone-First Gate */
-            <form onSubmit={handlePhoneUnlock} className="space-y-4 p-5">
+            <form onSubmit={handlePhoneUnlock} className="space-y-4 overflow-y-auto p-5">
               <div className="rounded-2xl border border-teal-200 bg-teal-50 p-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-800">
                   <Lock className="h-3.5 w-3.5" /> Quick Step to Unlock
@@ -243,7 +243,7 @@ export default function FloatingSocialAndChat() {
           ) : (
             /* Unlocked Boat Details, Available Slots & Chat */
             <>
-              <div className="flex border-b border-slate-200 bg-slate-50 px-3 pt-2 text-xs font-semibold">
+              <div className="flex shrink-0 border-b border-slate-200 bg-slate-50 px-3 pt-2 text-xs font-semibold">
                 {[
                   { id: 'boats', label: 'Boat Details' },
                   { id: 'slots', label: 'Available Slots' },
@@ -264,7 +264,7 @@ export default function FloatingSocialAndChat() {
                 ))}
               </div>
 
-              <div className="flex-1 overflow-y-auto p-4 space-y-3">
+              <div className="min-h-0 flex-1 overflow-y-auto p-4 space-y-3">
                 {activeTab === 'boats' && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600">
@@ -420,7 +420,7 @@ export default function FloatingSocialAndChat() {
               {activeTab === 'chat' ? (
                 <form
                   onSubmit={handleChatSend}
-                  className="flex items-center gap-2 border-t border-slate-200 bg-white p-3"
+                  className="flex shrink-0 items-center gap-2 border-t border-slate-200 bg-white p-3"
                 >
                   <input
                     value={chatInput}
@@ -437,7 +437,7 @@ export default function FloatingSocialAndChat() {
                   </button>
                 </form>
               ) : (
-                <div className="flex items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs">
+                <div className="flex shrink-0 items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs">
                   <Link
                     to="/booking"
                     onClick={() => setChatOpen(false)}
@@ -454,7 +454,7 @@ export default function FloatingSocialAndChat() {
       )}
 
       {/* Floating Sticky Social & Chatbot Action Stack */}
-      <div className="flex flex-col items-center gap-2.5">
+      <div className={`flex items-center gap-2.5 ${chatOpen ? 'flex-row sm:flex-col' : 'flex-col'}`}>
         <a
           href={FACEBOOK_URL}
           target="_blank"
